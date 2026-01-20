@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Victor Grim — tenho uma pergunta…</title>
+  <meta name="theme-color" content="#0b0b10" />
+  <style>
+    :root{
+      --bg:#0b0b10; --text:#f5f6ff; --muted:#b9bbd3;
+      --accent:#ff4d8d; --accent2:#7c5cff; --ok:#3ddc97;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 22px; --max: 980px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 800px at 20% -10%, rgba(255,77,141,.20), transparent 55%),
+        radial-gradient(900px 700px at 110% 10%, rgba(124,92,255,.20), transparent 45%),
+        radial-gradient(900px 700px at 40% 120%, rgba(61,220,151,.14), transparent 45%),
+        var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 60px}
+    .top{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      position:sticky; top:0; backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(11,11,16,.75), rgba(11,11,16,.35), transparent);
+      padding:14px 6px; z-index:5;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px;}
+    .dot{width:12px; height:12px; border-radius:999px; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 0 0 4px rgba(255,77,141,.10);}
+    .btn{
+      border:0; color:var(--text);
+      padding:10px 14px; border-radius:999px;
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+      cursor:pointer; transition:.18s transform, .18s background;
+      font-weight:600;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09)}
+    .btn:active{transform: translateY(0px) scale(.99)}
+    .btn.primary{background: linear-gradient(135deg, rgba(255,77,141,.95), rgba(124,92,255,.95));}
+    .grid{display:grid; grid-template-columns: 1.1fr .9fr; gap:18px; margin-top:10px;}
+    @media (max-width: 920px){.grid{grid-template-columns:1fr} .top{position:relative}}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero{padding:22px 20px 18px; position:relative;}
+    .hero h1{margin:0 0 10px; font-size: clamp(28px, 4vw, 44px); line-height:1.05; letter-spacing:-.5px;}
+    .hero p{margin:0; color:var(--muted); font-size: 15.5px; line-height:1.45}
+    .pillrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+    .pill{padding:7px 10px; border-radius:999px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); font-size: 13px; user-select:none;}
+    .pill strong{color:var(--text)}
+    .section{padding:16px 18px 18px; border-top:1px solid rgba(255,255,255,.08);}
+    .section h2{margin:0 0 10px; font-size: 16px; letter-spacing:.2px;}
+    .muted{color:var(--muted)}
+    .timeline{display:grid; gap:10px;}
+    .titem{display:flex; gap:10px; align-items:flex-start; padding:10px; border-radius:16px; background: rgba(0,0,0,.18); border:1px solid rgba(255,255,255,.06);}
+    .badge{flex: 0 0 auto; padding:6px 10px; border-radius:999px; background: rgba(255,77,141,.16); border:1px solid rgba(255,77,141,.25); font-weight:700; font-size:12px;}
+    .titem p{margin:2px 0 0; color:var(--muted); font-size:14px; line-height:1.35}
+    .promises{display:grid; gap:10px;}
+    .promise{padding:12px; border-radius:16px; background: rgba(0,0,0,.18); border:1px solid rgba(255,255,255,.06);}
+    .promise b{display:block; margin-bottom:4px}
+    .quiz{display:grid; gap:10px;}
+    .q{padding:12px; border-radius:16px; background: rgba(0,0,0,.18); border:1px solid rgba(255,255,255,.06);}
+    .q label{display:block; font-weight:700; margin-bottom:8px}
+    .opts{display:flex; gap:8px; flex-wrap:wrap}
+    .opt{padding:9px 10px; border-radius:999px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); cursor:pointer; user-select:none; font-weight:600; font-size:13px; transition:.16s transform, .16s background, .16s border;}
+    .opt:hover{transform: translateY(-1px); background: rgba(255,255,255,.09)}
+    .opt.selected{background: rgba(61,220,151,.14); border:1px solid rgba(61,220,151,.35);}
+    .right{padding:18px; display:grid; gap:14px; align-content:start;}
+    .bigQuestion{padding:16px; border-radius: var(--radius); background: linear-gradient(135deg, rgba(255,77,141,.18), rgba(124,92,255,.15)); border:1px solid rgba(255,255,255,.10); position:relative; overflow:hidden;}
+    .bigQuestion h2{margin:0 0 8px; font-size: 18px;}
+    .bigQuestion p{margin:0; color:var(--muted); font-size:14.5px; line-height:1.45}
+    .ask{margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    .yes{background: linear-gradient(135deg, rgba(61,220,151,.95), rgba(61,220,151,.70)); color:#052014; font-weight:900;}
+    .no{background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10);}
+    .note{font-size:13px; color:rgba(245,246,255,.80); padding:12px 14px; border-radius:16px; background: rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.08);}
+    .footer{margin-top:14px; font-size:12.5px; color:rgba(245,246,255,.75); text-align:center;}
+    .overlay{position:fixed; inset:0; background: rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; padding:18px; z-index:30;}
+    .modal{width:min(720px, 100%); border-radius: 26px; background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05)); border:1px solid rgba(255,255,255,.12); box-shadow: 0 30px 100px rgba(0,0,0,.55); overflow:hidden;}
+    .modalHead{padding:18px 18px 10px; border-bottom:1px solid rgba(255,255,255,.10); display:flex; justify-content:space-between; align-items:center; gap:10px;}
+    .modalBody{padding:16px 18px 18px}
+    .modalBody h3{margin:0 0 8px; font-size: clamp(22px, 3vw, 30px); letter-spacing:-.4px;}
+    .modalBody p{margin:0; color:var(--muted); line-height:1.55; white-space:pre-wrap}
+    canvas.confetti{position:fixed; inset:0; pointer-events:none; z-index:40; display:none;}
+    .glow{position:absolute; inset:-120px -120px auto auto; width:320px; height:320px; border-radius:999px; background: radial-gradient(circle at 30% 30%, rgba(255,77,141,.20), transparent 60%), radial-gradient(circle at 70% 70%, rgba(124,92,255,.20), transparent 60%); filter: blur(10px); transform: rotate(20deg); pointer-events:none;}
+    .small{font-size:12.5px; color:rgba(245,246,255,.72); margin-top:10px;}
+    input[type="text"]{width:100%; padding:12px 12px; border-radius: 14px; border:1px solid rgba(255,255,255,.12); background: rgba(0,0,0,.22); color:var(--text); outline:none;}
+  </style>
+</head>
+<body>
+  <canvas class="confetti" id="confetti"></canvas>
+
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Tenho uma pergunta…</span>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="btn" id="toggleMode" title="Muda o tom do texto">Modo: Fofo</button>
+        <button class="btn primary" id="openNow">Abrir a surpresa</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="hero">
+          <span class="glow"></span>
+          <h1 id="title">Antes de tudo…</h1>
+          <p id="subtitle">Victor Grim, eu fiz um mini-site só pra te dizer uma coisa. Sem pressa. Só… lê até o final? 🙂</p>
+
+          <div class="pillrow">
+            <div class="pill">💗 <strong>100%</strong> sincero</div>
+            <div class="pill">🧠 <strong>0%</strong> pressão</div>
+            <div class="pill">✨ <strong>1</strong> surpresa final</div>
+          </div>
+
+          <div class="small">Dica: se quiser personalizar, procure no código por <b>EDITAR AQUI</b>.</div>
+        </div>
+
+        <div class="section">
+          <h2>Uma linha do tempo (bem resumida)</h2>
+          <div class="timeline">
+            <!-- EDITAR AQUI -->
+            <div class="titem"><div class="badge">Dia 1</div><div><b>Quando eu percebi que tinha algo diferente</b><p>Seu jeito, sua presença… e como ficou fácil sorrir.</p></div></div>
+            <div class="titem"><div class="badge">Dia 2</div><div><b>Quando eu comecei a torcer por “nós”</b><p>Eu me peguei pensando em planos, rotina, e até bobeiras boas.</p></div></div>
+            <div class="titem"><div class="badge">Hoje</div><div><b>Quando eu decidi ser corajoso</b><p>Porque o que eu sinto merece ser dito com clareza.</p></div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Três promessas reais</h2>
+          <div class="promises">
+            <!-- EDITAR AQUI -->
+            <div class="promise"><b>1) Presença</b><div class="muted">Eu não prometo perfeição. Eu prometo estar aqui.</div></div>
+            <div class="promise"><b>2) Respeito</b><div class="muted">Seu tempo, seus limites, seu mundo — sempre.</div></div>
+            <div class="promise"><b>3) Leveza</b><div class="muted">A gente resolve o difícil, e comemora o simples.</div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Um mini-quiz (só pra aquecer)</h2>
+          <div class="quiz" id="quiz">
+            <div class="q" data-q="0"><label>Qual é o nosso “jeito”?</label><div class="opts"><div class="opt">Calma + riso fácil</div><div class="opt">Caos organizado</div><div class="opt">Romance de cinema</div></div></div>
+            <div class="q" data-q="1"><label>O que eu mais gosto em você?</label><div class="opts"><div class="opt">Seu coração</div><div class="opt">Seu olhar</div><div class="opt">Tudo isso e mais</div></div></div>
+            <div class="q" data-q="2"><label>Nosso próximo passo deveria ser…</label><div class="opts"><div class="opt">Um date bem pensado</div><div class="opt">Um date espontâneo</div><div class="opt">A vida juntos (ops)</div></div></div>
+          </div>
+
+          <div style="margin-top:12px; display:grid; gap:10px;">
+            <div class="note">
+              <b>Mensagem final (EDITAR AQUI)</b><br/>
+              <span class="muted"> Victor Grim, eu gosto de você de um jeito que dá vontade de cuidar, de somar e de construir. E eu queria transformar isso em “nós”.</span>
+            </div>
+            <div class="note">
+              <b>Assinatura</b><br/>
+              <span class="muted">— com carinho, Mun Andrey.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right card">
+        <div class="bigQuestion">
+          <h2 id="askTitle">Ok. Chegou a hora.</h2>
+          <p id="askText">Eu posso fazer uma pergunta simples… mas que eu espero que mude tudo de um jeito bom?</p>
+
+          <div style="margin-top:12px;">
+            <label class="muted" style="font-size:13px; display:block; margin-bottom:8px;">Como você quer que eu te chame aqui? (opcional)</label>
+            <input id="nameInput" type="text" placeholder="Ex.: Victor Grim…" />
+          </div>
+
+          <div class="ask">
+            <button class="btn yes" id="btnYes">SIM 💍</button>
+            <button class="btn no" id="btnNo">Vou pensar…</button>
+          </div>
+
+          <div class="small muted">(Spoiler: o “vou pensar…” é tímido 😅)</div>
+        </div>
+
+        <div class="note">
+          <b>Detalhe importante</b><br/>
+          <span class="muted">Isso aqui não é pressão. É só um jeito bonito de dizer o que eu sinto, e te convidar pra viver algo comigo.</span>
+        </div>
+
+        <div class="footer">Feito com carinho — e uma pitada de coragem.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modalHead">
+        <b id="modalTitle">💖</b>
+        <button class="btn" id="closeModal">Fechar</button>
+      </div>
+      <div class="modalBody">
+        <h3 id="modalH">Você acabou de deixar meu dia incrível.</h3>
+        <p id="modalP"></p>
+        <div class="center" style="gap:10px; flex-wrap:wrap; justify-content:center; margin-top:14px;">
+          <button class="btn primary" id="copyMsg">Copiar mensagem</button>
+          <button class="btn" id="shareHint">Dica pra enviar</button>
+        </div>
+        <div class="small muted" id="copyStatus" style="text-align:center; margin-top:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TEXT_FOFO = {
+      title: "Antes de tudo…",
+      subtitle: "Victor Grim, eu fiz um mini-site só pra te dizer uma coisa. Sem pressa. Só… lê até o final? 🙂",
+      askTitle: "Ok. Chegou a hora.",
+      askText: "Eu posso fazer uma pergunta simples… mas que eu espero que mude tudo de um jeito bom?",
+      modalH: "Você acabou de deixar meu dia incrível.",
+      modalP: (nome) => `Então tá oficial${nome ? ", " + nome : ""}: eu quero te namorar. 💘\n\nPrometo presença, respeito e leveza — e muitos momentos bons. Topa ser meu amor? 💞\n\n— Mun Andrey`,
+      modalTitle: "💖 Pedido aceito!"
+    };
+
+    const TEXT_SERIO = {
+      title: "Tenho algo importante pra te dizer.",
+      subtitle: "Victor Grim, eu preparei isso porque eu queria falar com calma, com carinho e com clareza.",
+      askTitle: "Posso ser direto?",
+      askText: "Eu gosto muito de você. E eu queria te fazer um convite que eu levo a sério.",
+      modalH: "Obrigado por confiar em mim.",
+      modalP: (nome) => `Eu quero te namorar${nome ? ", " + nome : ""}. ❤️\n\nQuero construir algo bonito com respeito, diálogo e parceria. Se você topa, eu topo 100%.\n\n— Mun Andrey`,
+      modalTitle: "✅ Pedido aceito!"
+    };
+
+    const el = (id) => document.getElementById(id);
+    const toggleModeBtn = el("toggleMode");
+    const openNowBtn = el("openNow");
+    const btnYes = el("btnYes");
+    const btnNo = el("btnNo");
+    const overlay = el("overlay");
+    const closeModal = el("closeModal");
+    const copyMsg = el("copyMsg");
+    const shareHint = el("shareHint");
+    const nameInput = el("nameInput");
+    const copyStatus = el("copyStatus");
+
+    let mode = "fofo";
+    let selected = new Map();
+
+    function applyText(){
+      const t = mode === "fofo" ? TEXT_FOFO : TEXT_SERIO;
+      el("title").textContent = t.title;
+      el("subtitle").textContent = t.subtitle;
+      el("askTitle").textContent = t.askTitle;
+      el("askText").textContent = t.askText;
+      toggleModeBtn.textContent = "Modo: " + (mode === "fofo" ? "Fofo" : "Sério");
+    }
+
+    toggleModeBtn.addEventListener("click", () => {
+      mode = (mode === "fofo") ? "serio" : "fofo";
+      applyText();
+    });
+
+    openNowBtn.addEventListener("click", () => {
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+      setTimeout(() => btnYes.focus(), 700);
+    });
+
+    document.querySelectorAll(".q").forEach(qEl => {
+      qEl.querySelectorAll(".opt").forEach(opt => {
+        opt.addEventListener("click", () => {
+          qEl.querySelectorAll(".opt").forEach(o => o.classList.remove("selected"));
+          opt.classList.add("selected");
+          selected.set(qEl.dataset.q, opt.textContent.trim());
+        });
+      });
+    });
+
+    function jitterNo(){
+      const rect = btnNo.getBoundingClientRect();
+      const maxX = Math.min(window.innerWidth - rect.width - 20, rect.left + 220);
+      const minX = Math.max(20, rect.left - 220);
+      const maxY = Math.min(window.innerHeight - rect.height - 20, rect.top + 180);
+      const minY = Math.max(20, rect.top - 180);
+
+      const newLeft = Math.floor(minX + Math.random()*(maxX - minX));
+      const newTop  = Math.floor(minY + Math.random()*(maxY - minY));
+
+      btnNo.style.position = "fixed";
+      btnNo.style.left = newLeft + "px";
+      btnNo.style.top  = newTop + "px";
+      btnNo.style.zIndex = 25;
+    }
+
+    btnNo.addEventListener("mouseenter", jitterNo);
+    btnNo.addEventListener("touchstart", (e) => { e.preventDefault(); jitterNo(); }, {passive:false});
+    btnNo.addEventListener("click", jitterNo);
+
+    btnYes.addEventListener("click", () => {
+      const t = mode === "fofo" ? TEXT_FOFO : TEXT_SERIO;
+      const nome = (nameInput.value || "").trim();
+      el("modalTitle").textContent = t.modalTitle;
+      el("modalH").textContent = t.modalH;
+
+      const answers = [
+        selected.get("0") ? `• Jeito: ${selected.get("0")}` : null,
+        selected.get("1") ? `• O que eu gosto: ${selected.get("1")}` : null,
+        selected.get("2") ? `• Próximo passo: ${selected.get("2")}` : null
+      ].filter(Boolean).join("\n");
+
+      const base = t.modalP(nome ? nome : "");
+      el("modalP").textContent = base + (answers ? ("\n\n" + answers) : "");
+      overlay.style.display = "flex";
+      overlay.setAttribute("aria-hidden","false");
+      launchConfetti();
+    });
+
+    closeModal.addEventListener("click", () => {
+      overlay.style.display = "none";
+      overlay.setAttribute("aria-hidden","true");
+      copyStatus.textContent = "";
+    });
+
+    overlay.addEventListener("click", (e) => {
+      if(e.target === overlay){
+        overlay.style.display = "none";
+        overlay.setAttribute("aria-hidden","true");
+        copyStatus.textContent = "";
+      }
+    });
+
+    copyMsg.addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(el("modalP").textContent);
+        copyStatus.textContent = "Copiado! Agora é só colar no WhatsApp/Instagram 🙂";
+      }catch(err){
+        copyStatus.textContent = "Não consegui copiar automaticamente. Selecione o texto e copie manualmente 🙂";
+      }
+    });
+
+    shareHint.addEventListener("click", () => {
+      copyStatus.textContent = "Dica: hospede esse arquivo (GitHub Pages/Netlify/Vercel) e mande o link.";
+    });
+
+    applyText();
+
+    // Confetti
+    const canvas = el("confetti");
+    const ctx = canvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiRunning = false;
+
+    function resizeCanvas(){
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(){
+      canvas.style.display = "block";
+      confettiPieces = [];
+      const count = 160;
+      for(let i=0;i<count;i++){ confettiPieces.push({
+        x: Math.random()*window.innerWidth,
+        y: -20 - Math.random()*window.innerHeight*0.3,
+        w: 6 + Math.random()*6,
+        h: 8 + Math.random()*10,
+        vx: -2 + Math.random()*4,
+        vy: 2 + Math.random()*5,
+        r: Math.random()*Math.PI,
+        vr: -0.15 + Math.random()*0.3,
+        life: 220 + Math.random()*80
+      }); }
+      if(!confettiRunning){ confettiRunning = true; requestAnimationFrame(tickConfetti); }
+      setTimeout(() => { canvas.style.display = "none"; }, 2600);
+    }
+
+    function tickConfetti(){
+      ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+      confettiPieces.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.r += p.vr; p.vy += 0.02; p.life -= 1;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        const hue = (p.x + p.y) % 360;
+        ctx.fillStyle = `hsl(${hue}, 90%, 60%)`;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.life > 0 && p.y < window.innerHeight + 40);
+      if(confettiPieces.length > 0) requestAnimationFrame(tickConfetti);
+      else { confettiRunning = false; ctx.clearRect(0,0,window.innerWidth,window.innerHeight); }
+    }
+  </script>
+</body>
+</html>
